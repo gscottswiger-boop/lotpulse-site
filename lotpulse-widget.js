@@ -1888,6 +1888,8 @@
             el.style.setProperty("color", "#fff", "important");
             el.style.setProperty("justify-content", "center", "important");
             el.textContent = smsEnabled ? "\u2713 Watching \u2014 We'll text you" : "\u2713 Watching this car";
+            el.classList.remove("lp-stack");
+            if (srpFitObserver) srpFitObserver.unobserve(el);
           } else {
             el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" '
               + 'stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
@@ -2017,10 +2019,46 @@
   // One <style> tag for the SRP button (pseudo-states and the dot's pulse
   // can't be done with inline styles). Prefixed + !important where dealer
   // themes commonly restyle generic <button>s.
-  var SRP_STACK_CSS =
-    ".lp-srp-btn{flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:8px 10px!important}"
-    + ".lp-srp-r{font-size:12.5px;font-weight:600}"
-    + ".lp-srp-r svg{display:none}";
+  // Two-line layout, applied by CSS (container/media queries) and by
+  // fitSrpButton() below. `pre` scopes it, e.g. ".lp-srp-btn.lp-stack".
+  function srpStackCss(pre) {
+    return pre + "{flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:8px 10px!important}"
+      + pre + " .lp-srp-r{font-size:12.5px;font-weight:600}"
+      + pre + " .lp-srp-r svg{display:none}";
+  }
+  var SRP_STACK_CSS = srpStackCss(".lp-srp-btn");
+
+  // The CSS queries above only work where the card is a size container
+  // (AutoWall) or the whole window is tiny. Dealer Inspire grids can be
+  // ~220px per card on a wide desktop (Hoover Toyota, Nov 30), where both
+  // halves overlapped. So each button also measures itself: if the two halves
+  // don't fit side by side, it gets .lp-stack. One shared ResizeObserver
+  // re-checks on any size change (grid reflow, window resize, late fonts).
+  var srpFitObserver = null;
+  function fitSrpButton(btn) {
+    var l = btn.querySelector(".lp-srp-l"), r = btn.querySelector(".lp-srp-r");
+    if (!l || !r) { btn.classList.remove("lp-stack"); return; } // watched state: plain text
+    var cs = window.getComputedStyle(btn);
+    var inner = btn.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    if (inner <= 0) return; // not laid out yet (hidden card); the observer will call again
+    // Natural widths, independent of the current layout (both halves are nowrap).
+    var need = l.scrollWidth + r.scrollWidth + 10 + 4; // 10 = row gap, 4 = breathing room
+    var wasStacked = btn.classList.contains("lp-stack");
+    // When stacked, .lp-srp-r renders at 12.5px vs 12px in the row, so allow a
+    // little slack before un-stacking to avoid flip-flopping at the edge.
+    var fits = wasStacked ? need <= inner - 6 : need <= inner;
+    btn.classList.toggle("lp-stack", !fits);
+  }
+  function watchSrpFit(btn) {
+    fitSrpButton(btn);
+    if (!window.ResizeObserver) return;
+    if (!srpFitObserver) {
+      srpFitObserver = new ResizeObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) fitSrpButton(entries[i].target);
+      });
+    }
+    srpFitObserver.observe(btn);
+  }
 
   function ensureSrpStyle() {
     if (document.getElementById("lp-srp-style")) return;
@@ -2047,7 +2085,9 @@
       // container query catches that, the media query catches tiny phones.
       // Inert on any platform whose card isn't a size container.
       + "@media (max-width:300px){" + SRP_STACK_CSS + "}"
-      + "@container (max-width:290px){" + SRP_STACK_CSS + "}";
+      + "@container (max-width:290px){" + SRP_STACK_CSS + "}"
+      // Measured fallback for every other platform (see fitSrpButton).
+      + srpStackCss(".lp-srp-btn.lp-stack");
     (document.head || document.documentElement).appendChild(st);
   }
 
@@ -2100,6 +2140,7 @@
       } else {
         stack.appendChild(btn);
       }
+      watchSrpFit(btn);
     } else {
       // No native CTA stack on this template — fall back to a small
       // floating icon over the photo rather than guessing at button styling.
