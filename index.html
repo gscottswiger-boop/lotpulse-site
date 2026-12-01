@@ -369,6 +369,31 @@
   @media (max-width:520px){ .mstats.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .mstat .n.vp{color:var(--vp)}
   .aov-s.vp{color:var(--vp)}
+  /* Matchback summary — same look as the Overview hero + product bands */
+  .mbx-hero{background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mbx-hero .hl{font-family:'Barlow Condensed';font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#C6CBD0}
+  .mbx-hero .hn{font-family:'Barlow Condensed';font-weight:700;font-size:52px;line-height:1;color:#6EE7A8;margin-top:6px}
+  .mbx-hero .hof{font-family:'Barlow',sans-serif;font-size:14px;color:#C6CBD0;margin-left:10px;font-weight:500}
+  .mbx-hero .hb{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px}
+  .mbx-hero .b-vp{color:#A9BCFF} .mbx-hero .b-vw{color:#6FD9CC} .mbx-hero .b-go{color:#C6CBD0}
+  .mbx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .mbx-tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:520px){ .mbx-tiles,.mbx-tiles.three{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .mbx-t{border:1px solid var(--line);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:2px;min-width:0;break-inside:avoid}
+  .mbx-t .kl{display:flex;align-items:center;gap:5px;font-family:'Barlow Condensed';font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);line-height:1.2}
+  .mbx-t .kn{font-family:'Barlow Condensed';font-weight:700;font-size:34px;line-height:1.05}
+  .mbx-t .kn.vp{color:var(--vp)} .mbx-t .kn.vw{color:var(--vw)}
+  .mbx-t .ks{font-size:11px;color:var(--slate);line-height:1.3;margin-top:auto}
+  .mbx-band{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .mbx-band .bh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:9px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mbx-band.vp .bh{background:var(--vp-soft)} .mbx-band.vw .bh{background:var(--vw-soft)}
+  .mbx-band .bt{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:18px;letter-spacing:.09em;text-transform:uppercase}
+  .mbx-band.vp .bt{color:var(--vp-deep)} .mbx-band.vw .bt{color:#085C55}
+  .mbx-band .bs{font-size:12px;color:#3F474F}
+  .mbx-band .bb{padding:0 14px 10px}
+  .mbx-band .mb-sec{margin-top:14px}
+  .mb-report .mbx-hero{padding:14px 18px}
+  .mb-report .mbx-hero .hn{font-size:46px}
   @media print{
     body.mb-printing > *{display:none!important}
     body.mb-printing > #mb-print-host{display:block!important}
@@ -2626,27 +2651,95 @@
     if(!rows) rows='<div class="mb-none">None found in this list.</div>';
     return rows;
   }
+  // One summary feeds both the popup and the printed report, in this order:
+  // Total influenced buyers → VinPop buyers → VinWatch buyers → Shoppers → Watchers.
+  // The total is a headcount from the API (`combined`): a customer who claimed
+  // an offer AND watched counts once. Older API without `combined`: estimate by
+  // not re-counting VinPop people flagged "Also a VinWatch watcher".
+  function mbSummary(d){
+    var vp=d.vinpop||{}, vpOn=!!(vp.visible&&vp.totals), vt=vp.totals||{};
+    var t=d.totals||{}, inp=d.input||{}, c=d.combined;
+    var vwB=t.influencedBuyers||0, vwS=t.influencedShoppers||0;
+    var vpB=vpOn?(vt.buyers||0):0, vpS=vpOn?(vt.prospects||0):0;
+    if(!c){
+      var olB=0, olS=0;
+      if(vpOn){ (vp.buyers||[]).forEach(function(p){ if(p.alsoWatcher) olB++; }); (vp.prospects||[]).forEach(function(p){ if(p.alsoWatcher) olS++; }); }
+      c={ buyers: vwB+vpB-Math.min(olB,vwB), buyersBoth: Math.min(olB,vwB), shoppers: vwS+vpS-Math.min(olS,vwS) };
+    }
+    return { vpOn:vpOn, total:c.buyers||0, both:c.buyersBoth||0, vpBuyers:vpB, vwBuyers:vwB,
+      shoppers:c.shoppers||0, vpShoppers:vpS, vwShoppers:vwS, watchers:t.lotpulseWatchers||0,
+      vpLeads:vt.vinpopLeads||0, soldCustomers:inp.soldCustomers, prospectCustomers:inp.prospectCustomers };
+  }
+  function mbHero(m){
+    var of="";
+    if(m.soldCustomers){
+      var pct=Math.round(100*m.total/m.soldCustomers);
+      of='<span class="hof">of '+m.soldCustomers+' sold customer'+(m.soldCustomers===1?'':'s')+' on your list'+(m.total?' &middot; '+pct+'%':'')+'</span>';
+    }
+    var hb=m.vpOn
+      ? '<span class="b-vp">'+m.vpBuyers+' via VinPop</span><span class="b-vw">'+m.vwBuyers+' via VinWatch</span>'
+        +(m.both?'<span class="b-go">'+m.both+' used both</span>':'')
+        +'<span class="b-go">each customer counted once</span>'
+      : '<span class="b-vw">'+m.vwBuyers+' watched on VinWatch, then bought</span>';
+    return '<div class="mbx-hero">'
+      +'<div class="hl">Total influenced buyers</div>'
+      +'<div class="hn">'+m.total+of+'</div>'
+      +'<div class="hb">'+hb+'</div>'
+    +'</div>';
+  }
+  function mbTiles(m){
+    var tile=function(mark,label,n,cls,sub){
+      return '<div class="mbx-t"><div class="kl">'+(mark?pmark(mark,"sm"):'')+label+'</div>'
+        +'<div class="kn'+(cls?' '+cls:'')+'">'+n+'</div><div class="ks">'+sub+'</div></div>';
+    };
+    var out='';
+    if(m.vpOn) out+=tile("vp","VinPop buyers",m.vpBuyers,"vp","Claimed an offer, then bought &middot; of "+m.vpLeads+" lead"+(m.vpLeads===1?"":"s"));
+    out+=tile("vw","VinWatch buyers",m.vwBuyers,"vw","Watched, then bought");
+    out+=tile("","Shoppers",m.shoppers,"",
+      m.vpOn ? "Still prospects &middot; "+m.vpShoppers+" VinPop &middot; "+m.vwShoppers+" VinWatch" : "Watching &amp; still a prospect");
+    out+=tile("vw","Watchers",m.watchers,"","All VinWatch watchers, this rooftop");
+    return '<div class="mbx-tiles'+(m.vpOn?'':' three')+'">'+out+'</div>';
+  }
   function vpMatchbackBlock(vp, tz){
     if(!vp||!vp.visible) return "";
     var t=vp.totals||{};
-    return '<div class="vp-block">'
-      +'<div class="vp-title">'+pmark("vp","lg")+'VinPop Offer Leads</div>'
-      +'<div class="vp-lead">Shoppers who claimed a website offer, matched by phone <em>or</em> email against the same lists.</div>'
-      +'<div class="mb-statrow">'
-        +'<div class="mb-stat"><div class="n">'+(t.buyers||0)+'</div><div class="l">Bought</div><div class="dsc">Claimed an offer, then purchased</div></div>'
-        +'<div class="mb-stat"><div class="n">'+(t.prospects||0)+'</div><div class="l">Still Prospects</div><div class="dsc">Claimed an offer &amp; in CRM as a prospect</div></div>'
-        +'<div class="mb-stat"><div class="n">'+(t.vinpopLeads||0)+'</div><div class="l">Total VinPop Leads</div><div class="dsc">All offer claims, this rooftop</div></div>'
+    return '<div class="mbx-band vp">'
+      +'<div class="bh"><div class="bt">'+pmark("vp")+'VinPop</div>'
+        +'<div class="bs">'+(t.buyers||0)+' bought &middot; '+(t.prospects||0)+' still prospects &middot; '+(t.vinpopLeads||0)+' offer claims total &middot; matched by phone or email</div></div>'
+      +'<div class="bb">'
+        +'<div class="mb-sec">Bought after claiming an offer ('+(t.buyers||0)+')</div>'
+        +vpPersonRows(vp.buyers, tz)
+        +'<div class="mb-sec">Claimed an offer &mdash; still a prospect ('+(t.prospects||0)+')</div>'
+        +vpPersonRows(vp.prospects, tz)
       +'</div>'
-      +'<div class="mb-sec">Bought after claiming an offer</div>'
-      +vpPersonRows(vp.buyers, tz)
-      +'<div class="mb-sec">Claimed an offer &mdash; still a prospect</div>'
-      +vpPersonRows(vp.prospects, tz)
     +'</div>';
+  }
+  function vwMatchbackBlock(d, tz){
+    var t=d.totals||{};
+    return '<div class="mbx-band vw">'
+      +'<div class="bh"><div class="bt">'+pmark("vw")+'VinWatch</div>'
+        +'<div class="bs">'+(t.influencedBuyers||0)+' bought &middot; '+(t.influencedShoppers||0)+' still prospects &middot; '+(t.lotpulseWatchers||0)+' watchers total &middot; matched by phone</div></div>'
+      +'<div class="bb">'
+        +'<div class="mb-sec">Watched, then bought ('+(t.influencedBuyers||0)+')</div>'
+        +mbPersonRows(d.influencedBuyers, tz)
+        +'<div class="mb-sec">Watching &mdash; still a prospect ('+(t.influencedShoppers||0)+')</div>'
+        +mbPersonRows(d.influencedShoppers, tz)
+      +'</div>'
+    +'</div>';
+  }
+  function mbListLine(d){
+    var inp=d.input||{};
+    if(inp.soldCustomers!=null){
+      return inp.soldCustomers+' sold and '+inp.prospectCustomers+' prospect customers ('
+        +inp.soldListSize+' and '+inp.prospectListSize+' phone numbers)';
+    }
+    return inp.soldListSize+' sold and '+inp.prospectListSize+' prospect phone numbers';
   }
   function renderMatchbackReport(d){
     var tz=(d.dealer&&d.dealer.timezone)||_mbTz||null; // dealer-local when known; else browser zone
     var when=new Date(d.generatedAt);
     var dt=when.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+    var m=mbSummary(d);
     var host=document.getElementById("mb-print-host");
     if(!host){
       host=document.createElement("div");
@@ -2657,42 +2750,29 @@
       '<div class="mb-report">'
         +'<div class="mb-head">'
           +'<div class="mb-brand"><span class="mb-logo">Lot<em>Pulse</em><sup class="tm">&trade;</sup></span> Matchback Report</div>'
-          +'<div class="mb-sub">'+escapeHtml(currentDealerLabel())+' &middot; generated '+escapeHtml(dt)+'</div>'
+          +'<div class="mb-sub">'+escapeHtml(currentDealerLabel())+' &middot; generated '+escapeHtml(dt)+' &middot; matched against '+escapeHtml(mbListLine(d))+'</div>'
         +'</div>'
-        +'<div class="mb-statrow">'
-          +'<div class="mb-stat"><div class="n">'+d.totals.influencedBuyers+'</div><div class="l">Influenced Buyers</div><div class="dsc">Watched on VinWatch, then purchased</div></div>'
-          +'<div class="mb-stat"><div class="n">'+d.totals.influencedShoppers+'</div><div class="l">Influenced Shoppers</div><div class="dsc">Watching &amp; in CRM as a prospect</div></div>'
-          +'<div class="mb-stat"><div class="n">'+d.totals.lotpulseWatchers+'</div><div class="l">Total Watchers</div><div class="dsc">All VinWatch watchers, this rooftop</div></div>'
-        +'</div>'
-        +'<div class="mb-sec">'+pmark("vw","sm")+'VinWatch &middot; Influenced Buyers &mdash; watched, then bought</div>'
-        +mbPersonRows(d.influencedBuyers, tz)
-        +'<div class="mb-sec">'+pmark("vw","sm")+'VinWatch &middot; Influenced Shoppers &mdash; watching, still a prospect</div>'
-        +mbPersonRows(d.influencedShoppers, tz)
+        +mbHero(m)
+        +mbTiles(m)
         +vpMatchbackBlock(d.vinpop, tz)
-        +'<div class="mb-foot">Matched by phone number against dealer-provided lists ('
-          +d.input.soldListSize+' sold, '+d.input.prospectListSize+' prospect phone numbers '
-          +'\u2014 every phone column in the upload is matched, so one customer with '
-          +'both a cell and a home number counts twice here). '
-          +'A watcher on both lists is counted as a buyer. '
-          +((d.vinpop&&d.vinpop.visible)
-            ? 'VinPop leads are also matched by email when the list has an email column, and a VinPop lead on both lists is counted as a buyer. '
-              +'A shopper who both watched and claimed an offer appears in both sections, marked \u201cAlso a VinWatch watcher\u201d; the two sections\u2019 counts overlap and are not added together. '
+        +vwMatchbackBlock(d, tz)
+        +'<div class="mb-foot">Matched against dealer-provided lists ('+escapeHtml(mbListLine(d))
+          +'; every phone column in the upload is matched). '
+          +'A customer on both lists is counted as a buyer. '
+          +(m.vpOn
+            ? 'VinPop leads are also matched by email when the list has an email column. '
+              +'The total counts each customer once: a shopper who both watched and claimed an offer appears in both sections (marked “Also a VinWatch watcher”) but is one influenced buyer. '
             : '')
           +'Customer lists are processed in memory and not retained by LotPulse.</div>'
       +'</div>';
-    var vpOn=!!(d.vinpop&&d.vinpop.visible&&d.vinpop.totals);
     var modal=document.getElementById("modal");
     modal.innerHTML=
       '<div class="mbody">'
         +'<button class="mclose mclose-dark" onclick="closeDetail()" aria-label="Close">×</button>'
-        +'<div class="mph-title" style="margin-top:0">Matchback &mdash; '+escapeHtml(currentDealerLabel())+'</div>'
-        +'<div class="mstats'+(vpOn?' four':'')+'" style="margin-bottom:14px">'
-          +'<div class="mstat"><div class="n hot">'+d.totals.influencedBuyers+'</div><div class="l">Influenced<br>Buyers</div></div>'
-          +'<div class="mstat"><div class="n">'+d.totals.influencedShoppers+'</div><div class="l">Influenced<br>Shoppers</div></div>'
-          +'<div class="mstat"><div class="n">'+d.totals.lotpulseWatchers+'</div><div class="l">Total<br>Watchers</div></div>'
-          +(vpOn?'<div class="mstat"><div class="n vp">'+(d.vinpop.totals.buyers||0)+'</div><div class="l">VinPop<br>buyers</div></div>':'')
-        +'</div>'
-        +'<p style="font-size:12.5px;color:var(--slate);margin:0 0 6px">Matched against '+d.input.soldListSize+' sold and '+d.input.prospectListSize+' prospect records. The full report is ready to download.</p>'
+        +'<div class="mph-title" style="margin-top:0;padding-right:40px">Matchback &mdash; '+escapeHtml(currentDealerLabel())+'</div>'
+        +mbHero(m)
+        +mbTiles(m)
+        +'<p style="font-size:12.5px;color:var(--slate);margin:0 0 6px">Matched against '+escapeHtml(mbListLine(d))+'. The full report, with every customer and what they watched or claimed, is ready to download.</p>'
         +'<button class="mlink" id="mb-print" style="width:100%;border:0;cursor:pointer;margin-top:8px">Download PDF (opens Print → Save as PDF)</button>'
         +'<button class="mlink" id="mb-again" style="width:100%;border:0;cursor:pointer;margin-top:8px;background:var(--porcelain);color:var(--ink)">Run another</button>'
       +'</div>';
