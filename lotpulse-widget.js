@@ -2035,26 +2035,45 @@
   // don't fit side by side, it gets .lp-stack. One shared ResizeObserver
   // re-checks on any size change (grid reflow, window resize, late fonts).
   var srpFitObserver = null;
-  function fitSrpButton(btn) {
+  // Width the one-line layout needs, measured on a hidden off-screen copy of
+  // the button that never gets .lp-stack. Measuring the live button instead
+  // (Nov 30 version) flickered on Hoover (Dec 2): the stacked layout has less
+  // padding and hides the chevron, so a stacked button measured as "fits",
+  // un-stacked, measured as "doesn't fit", re-stacked, several times a second.
+  // The copy's width doesn't depend on the live button's state, so it can't loop.
+  var srpMeasurer = null;
+  function srpRowWidth() {
+    var src = document.querySelector(".lp-srp-btn .lp-srp-l");
+    if (!src) return 0;
+    if (!srpMeasurer || !srpMeasurer.isConnected) {
+      srpMeasurer = document.createElement("button");
+      srpMeasurer.type = "button";
+      srpMeasurer.className = "lp-srp-btn";
+      srpMeasurer.setAttribute("aria-hidden", "true");
+      srpMeasurer.tabIndex = -1;
+      srpMeasurer.innerHTML = src.parentNode.innerHTML;
+      srpMeasurer.style.cssText = "position:absolute!important;left:-10000px!important;top:0!important;"
+        + "visibility:hidden!important;pointer-events:none!important;width:max-content!important";
+      document.body.appendChild(srpMeasurer);
+    }
+    return srpMeasurer.offsetWidth;
+  }
+  function fitSrpButton(btn, rowWidth) {
     var l = btn.querySelector(".lp-srp-l"), r = btn.querySelector(".lp-srp-r");
     if (!l || !r) { btn.classList.remove("lp-stack"); return; } // watched state: plain text
-    var cs = window.getComputedStyle(btn);
-    var inner = btn.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
-    if (inner <= 0) return; // not laid out yet (hidden card); the observer will call again
-    // Natural widths, independent of the current layout (both halves are nowrap).
-    var need = l.scrollWidth + r.scrollWidth + 10 + 4; // 10 = row gap, 4 = breathing room
-    var wasStacked = btn.classList.contains("lp-stack");
-    // When stacked, .lp-srp-r renders at 12.5px vs 12px in the row, so allow a
-    // little slack before un-stacking to avoid flip-flopping at the edge.
-    var fits = wasStacked ? need <= inner - 6 : need <= inner;
-    btn.classList.toggle("lp-stack", !fits);
+    var avail = btn.offsetWidth; // border-box; the same whether stacked or not
+    if (avail <= 0) return; // not laid out yet (hidden card); the observer will call again
+    var need = rowWidth || srpRowWidth();
+    if (!need) return;
+    btn.classList.toggle("lp-stack", need + 4 > avail); // 4 = breathing room
   }
   function watchSrpFit(btn) {
     fitSrpButton(btn);
     if (!window.ResizeObserver) return;
     if (!srpFitObserver) {
       srpFitObserver = new ResizeObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) fitSrpButton(entries[i].target);
+        var w = srpRowWidth(); // once per batch, not per button
+        for (var i = 0; i < entries.length; i++) fitSrpButton(entries[i].target, w);
       });
     }
     srpFitObserver.observe(btn);
