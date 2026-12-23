@@ -58,21 +58,6 @@
   .substat{font-family:'Barlow Condensed';font-weight:700;font-size:15px;line-height:1.2;margin-top:6px;letter-spacing:.01em}
   .substat.blue{color:var(--action)} .substat.red{color:var(--redline)} .substat.green{color:var(--win)}
   .substat.zero{color:var(--slate);opacity:.55}
-  /* Agency overview modal */
-  .aov-list{display:flex;flex-direction:column}
-  .aov-row{padding:12px 6px;border-bottom:1px solid var(--line-soft);cursor:pointer;border-radius:8px;transition:background .12s;display:flex;align-items:flex-start;gap:8px}
-  .aov-row:last-child{border-bottom:0}
-  .aov-row:hover{background:var(--porcelain)}
-  .aov-main{flex:1;min-width:0}
-  .aov-name{font-weight:600;font-size:14.5px;color:var(--ink);display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-  .aov-flag{font-size:11px;font-weight:600;white-space:nowrap}
-  .aov-flag.quiet{color:var(--redline)}
-  .aov-flag.seen{color:var(--slate);font-weight:400}
-  .aov-stats{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;font-family:'Barlow Condensed';font-weight:700;font-size:15px}
-  .aov-s{color:var(--ink)}
-  .aov-s.blue{color:var(--action)} .aov-s.green{color:var(--win)} .aov-s.muted{color:var(--slate);font-weight:600}
-  .aov-s small{font-family:'Barlow';font-weight:400;font-size:11px;color:var(--slate)}
-  .aov-jump{color:#B7BEB8;font-size:18px;line-height:1;padding-top:2px;flex-shrink:0}
   /* Pricing signals */
   .sig-btn{display:none;align-items:center;gap:6px;border:1px solid var(--action);background:var(--card);color:var(--action);
     font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;
@@ -368,7 +353,6 @@
   .mstats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:520px){ .mstats.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .mstat .n.vp{color:var(--vp)}
-  .aov-s.vp{color:var(--vp)}
   /* Matchback summary — same look as the Overview hero + product bands */
   .mbx-hero{background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mbx-hero .hl{font-family:'Barlow Condensed';font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#C6CBD0}
@@ -715,6 +699,58 @@
 
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+  /* ══ All stores (Dec 2026): super + agency admins ══ */
+  #navStores{display:none} body.lp-admin #navStores{display:inline-flex}
+  body.on-stores .shell{max-width:1160px}
+  body.on-stores .vnav a:not(#navStores){display:none} .vnav a{white-space:nowrap}
+  @media (min-width:761px){ body.on-stores .vnav{display:none} }
+  body.on-stores .rooftop .r2, body.on-stores #settingsGear, body.on-stores #accessLogBtn, body.on-stores #matchbackBtn,
+  body.on-stores #liveBtn, body.on-stores #geoBtn, body.on-stores #promoBtn{display:none!important}
+  .as-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:14px}
+  .as-head h1{font-family:'Barlow Condensed';font-weight:700;font-size:32px;line-height:1.1}
+  .as-head .m{font-size:14.5px;color:var(--slate)}
+  .as-sel{min-height:44px;padding:0 10px;border:1px solid #C9CEC9;border-radius:10px;background:var(--card);color:var(--ink);font:600 14px 'Barlow',sans-serif;max-width:100%}
+  .as-top{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+  .as-hero{flex:1 1 280px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .as-hero .l{font-size:14px;font-weight:600;color:#C6CBD0} .as-hero .n{font-family:'Barlow Condensed';font-weight:700;font-size:64px;line-height:1.05;color:#6EE7A8}
+  .as-hero .s{font-size:14px} .as-hero .f{font-size:12px;color:#AEB5BC;margin-top:6px}
+  .as-tiles{flex:3 1 560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;min-width:0}
+  .as-t{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .as-t .l{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .as-t .n{font-family:'Barlow Condensed';font-weight:700;font-size:44px;line-height:1.1} .as-t .s{font-size:13px;color:var(--slate);margin-top:auto;line-height:1.4}
+  .as-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .as-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px 8px}
+  .as-bar h2{font-family:'Barlow Condensed';font-weight:700;font-size:23px}
+  .as-seg{display:inline-flex;border:1px solid #C9CEC9;border-radius:10px;overflow:hidden}
+  .as-seg button{border:0;cursor:pointer;min-height:44px;padding:0 16px;font:700 14px 'Barlow',sans-serif;background:var(--card);color:#4B545D}
+  .as-seg button.on{background:var(--ink);color:#fff}
+  .as-sort{display:none;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--slate)}
+  .as-scroll{overflow-x:auto}
+  .as-tbl{width:100%;min-width:900px;border-collapse:collapse;font-size:14px}
+  .as-tbl th,.as-tbl td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+  .as-tbl th:first-child,.as-tbl td:first-child{text-align:left;padding-left:20px} .as-tbl th:last-child,.as-tbl td:last-child{padding-right:20px}
+  .as-tbl thead th{border-bottom:1px solid var(--line);padding-top:4px;padding-bottom:4px}
+  .as-tbl thead button{border:0;background:none;padding:6px 0;min-height:44px;cursor:pointer;font:700 12px/1.25 'Barlow',sans-serif;color:var(--slate);text-align:inherit;white-space:normal}
+  .as-tbl tbody tr{cursor:pointer} .as-tbl tbody tr:hover{background:var(--porcelain)}
+  .as-tbl tfoot th,.as-tbl tfoot td{border-bottom:0;background:var(--porcelain);font-weight:700;padding-top:13px;padding-bottom:13px}
+  .as-n{font-family:'Barlow Condensed';font-weight:700;font-size:21px} .as-n.vp{color:var(--vp)} .as-n.vw{color:var(--vw)}
+  .as-open{border:0;background:none;padding:2px 0;cursor:pointer;text-align:left;font-family:'Barlow',sans-serif;color:var(--ink);white-space:normal}
+  .as-open b{display:block;font-size:15px;font-weight:700} .as-open span{display:block;font-size:12.5px;color:var(--slate)}
+  .as-quiet{display:inline-block;padding:3px 9px;border-radius:7px;background:var(--red-soft);color:#B42318;font-weight:700;font-size:13px;white-space:nowrap}
+  .as-dim{font-size:13px;color:var(--slate)}
+  .as-cards{display:none}
+  .as-card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-family:'Barlow',sans-serif;color:var(--ink)}
+  .as-card .r{display:flex;justify-content:space-between;align-items:flex-start;gap:10px} .as-card .r b{font-size:16px} .as-card .r .w{flex:none;font-size:13px;color:#4B545D}
+  .as-card .d{display:block;font-size:12.5px;color:var(--slate)}
+  .as-card .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px} .as-card .g .as-n{display:block;font-size:25px;line-height:1.1} .as-card .g small{font-size:12px;color:var(--slate)}
+  .as-foot{font-size:13px;color:#4B545D;line-height:1.5;margin:14px 4px 0;max-width:900px}
+  .as-sel:focus-visible,.as-seg button:focus-visible,.as-open:focus-visible,.as-card:focus-visible,.as-tbl thead button:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+  @media (max-width:760px){
+    .as-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-basis:100%} .as-hero{flex-basis:100%} .as-t{padding:12px 14px} .as-t .n{font-size:36px}
+    .as-scroll{display:none} .as-cards{display:flex;flex-direction:column;gap:10px} .as-sort{display:flex}
+    .as-box{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible} .as-bar{padding:0 0 10px} .as-seg{width:100%} .as-seg button{flex:1} .as-sort{width:100%}
+  }
+
   /* ══ Overview / section views (Nov 2026 revamp) ══ */
   .toolrow{display:flex;gap:2px 10px;align-items:center;justify-content:flex-end;margin-top:5px;flex-wrap:wrap}
   .toolrow button{align-items:center;gap:4px;padding:6px 3px!important;font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:.02em;border-radius:6px}
@@ -929,9 +965,6 @@
         <button id="matchbackBtn" title="Matchback report" aria-label="Matchback report" style="display:none;background:none;border:0;cursor:pointer;padding:2px;color:var(--slate)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="tl">Matchback</span>
         </button>
-        <button id="agencyOverviewBtn" title="All rooftops" aria-label="All rooftops" style="display:none;background:none;border:0;cursor:pointer;padding:2px;color:var(--slate)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="tl">All rooftops</span>
-        </button>
         <button id="liveBtn" title="Live now: who's on the website" aria-label="Live now" style="display:none;background:none;border:0;cursor:pointer;padding:2px;color:var(--win)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span class="tl">Live now</span>
         </button>
@@ -953,11 +986,14 @@
   </div>
 
   <nav class="vnav" id="vnav" aria-label="Dashboard sections">
+    <a href="#stores" data-v="stores" id="navStores"><svg aria-hidden="true" class="vico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>All stores</a>
     <a href="#overview" data-v="overview" class="on"><svg class="vico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Overview</a>
     <a href="#vinpop" data-v="vinpop" class="vp"><span data-pmark="vp" data-pmark-size="sm"></span>VinPop</a>
     <a href="#vinwatch" data-v="vinwatch" class="vw"><span data-pmark="vw" data-pmark-size="sm"></span>VinWatch</a>
     <button type="button" class="more" id="navMore" aria-expanded="false" aria-controls="toolRow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
   </nav>
+
+  <div id="view-stores" style="display:none"><div id="asView"></div></div>
 
   <div id="view-overview">
     <div class="ov-row">
@@ -1073,6 +1109,9 @@
   // Falls back to Big O so the original bookmark/link still works unchanged.
   var SLUG = new URLSearchParams(location.search).get("dealer") || "big-o-cdjr";
   var API = "https://lotpulse-q249.onrender.com";
+  // A link that names a store or a section opens there; otherwise admins land
+  // on All stores (see applyScope).
+  var LINKED = !!new URLSearchParams(location.search).get("dealer") || !!location.hash;
 
   // ── Personal logins (Nov 2026) ──
   // The session token lives in localStorage and rides on every API call as a
@@ -1127,6 +1166,8 @@
       // Personal login: end the session server-side, then forget the token.
       var tok=lpTok();
       lpSetTok("");
+      // Next sign-in starts fresh (admins on All stores), not on this store.
+      if(document.body.classList.contains("lp-admin")){ try{ history.replaceState(null,"",location.pathname); }catch(err){} }
       // Clear every LotPulse session flag (agency + any per-dealer unlocks),
       // then reload — the gate reappears, URL and dealer selection intact.
       try{
@@ -1142,7 +1183,7 @@
           .catch(function(){}).then(function(){ location.reload(); });
       } else location.reload();
     };
-    if(!window.__lpStarted){ window.__lpStarted=true; refresh(); setInterval(loadSummary,30000); setInterval(loadOverview,60000); }
+    if(!window.__lpStarted){ window.__lpStarted=true; refresh(); setInterval(function(){ if(!onStores()) loadSummary(); },30000); setInterval(function(){ if(onStores()) loadStores(); else loadOverview(); },60000); }
   }
 
   // Rooftop switcher + agency tools. Used by personal logins and by the old
@@ -1172,10 +1213,16 @@
         groups[g].forEach(function(o){ og.appendChild(o); });
         sel.appendChild(og);
       });
+      if(opts.admin){
+        var all=document.createElement("option"); all.value="__all"; all.textContent="All stores";
+        sel.insertBefore(all, sel.firstChild);
+      }
       sel.value=SLUG;
       sel.style.display="block";
       document.getElementById("dealerName").style.display="none";
       sel.onchange=function(){
+        if(sel.value==="__all"){ location.hash="#stores"; return; }
+        if(onStores()){ jumpToRooftop(sel.value); return; }
         SLUG=sel.value;
         try{ history.replaceState(null,"","?dealer="+SLUG+location.hash); }catch(e){}
         refresh();
@@ -1184,9 +1231,12 @@
     var tag=document.getElementById("agencyTag");
     if(opts.label){ tag.textContent=opts.label; tag.style.display="block"; }
     if(opts.admin){
+      document.body.classList.add("lp-admin");
+      window.__lpSlugs=slugs;
+      if(!LINKED && dealers.length>1){ try{ history.replaceState(null,"",location.pathname+"#stores"); }catch(e){} }
       // Agency tools: never for a dealer login, since one of the settings
       // fields is a live inventory feed token.
-      ["settingsGear","accessLogBtn","matchbackBtn","agencyOverviewBtn","promoBtn"].forEach(function(id){
+      ["settingsGear","accessLogBtn","matchbackBtn","promoBtn"].forEach(function(id){
         var b=document.getElementById(id); if(b) b.style.display="inline-flex";
       });
     }
@@ -2788,88 +2838,111 @@
   var _matchbackBtn=document.getElementById("matchbackBtn");
   if(_matchbackBtn) _matchbackBtn.addEventListener("click", openMatchback);
 
-  // ── Agency-wide overview (agency-scope only) ────────────────────────────────
-  // One pane across every rooftop under the agency: this-week new watchers, hot
-  // shoppers, texts, sold-with-watchers, plus how recently each store logged in
-  // with its OWN code (the "gone quiet" signal). Tapping a row jumps the whole
-  // dashboard to that rooftop. Same numbers as the Monday rollup email — they
-  // come from the same server function.
-  function rooftopFlag(lastOpen){
-    if(lastOpen==null) return {quiet:true, text:"never logged in"};
-    var days=Math.floor((Date.now()-new Date(lastOpen).getTime())/86400000);
-    if(days>=14) return {quiet:true, text:"quiet "+days+"d ago"};
-    return {quiet:false, text: days===0 ? "seen today" : "seen "+days+"d ago"};
-  }
+  // ── All stores page (super + agency admins, #stores) ──
+  // Every rooftop in one place. The totals are always all time; the store rows
+  // switch between 7 days, 30 days and all time. One API call returns all three
+  // windows, so switching, sorting and the agency filter are instant.
+  var _as={ d:null, win:"d30", sort:"pace", dir:-1, agency:"" };
+  var AS_MIN_DAYS=14, AS_COLS=[
+    ["name","Store"],["vp","VinPop leads"],["rate","Claim rate"],["vw","VinWatch leads"],["sold","Sold with a touch"],
+    ["texts","Texts"],["week","Leads, last 7 days"],["pace","Leads per 30 days"]];
+  function onStores(){ return document.body.classList.contains("on-stores"); }
   function jumpToRooftop(slug){
     SLUG=slug;
-    var sel=document.getElementById("dealerSwitch");
-    if(sel && sel.style.display!=="none"){ sel.value=slug; }
-    try{ history.replaceState(null,"","?dealer="+SLUG+location.hash); }catch(e){}
-    closeDetail();
+    try{ history.pushState(null,"","?dealer="+encodeURIComponent(SLUG)+"#overview"); }catch(e){ location.hash="#overview"; }
     refresh();
+    window.scrollTo(0,0);
   }
-  function openAgencyOverview(){
-    var modal=document.getElementById("modal"), scrim=document.getElementById("scrim");
-    modal.innerHTML='<div class="state">Loading…</div>';
-    modal.classList.add("open"); scrim.classList.add("open");
-    fetch(API+"/dash/"+SLUG+"/agency-overview",{
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({agencyCode:agencyCode()})
-    }).then(function(r){return r.json();}).then(function(d){
-      if(!d.ok){
-        modal.innerHTML='<div class="mbody"><button class="mclose mclose-dark" onclick="closeDetail()" aria-label="Close">×</button>'
-          +'<div class="state">'+escapeHtml(d.error||"Could not load overview")+'</div></div>';
-        return;
-      }
-      var roofs=d.rooftops||[], t=d.totals||{newWatchers:0,hotShoppers:0,soldWithWatchers:0};
-      var rows="";
-      if(!roofs.length){
-        rows='<div class="state">No rooftops under this agency.</div>';
-      } else {
-        roofs.forEach(function(r){
-          var f=rooftopFlag(r.lastDealerOpen);
-          var chips=[];
-          if(r.newWatchers) chips.push('<span class="aov-s blue">'+r.newWatchers+' new</span>');
-          if(r.hotShoppers) chips.push('<span class="aov-s">'+r.hotShoppers+' hot</span>');
-          if(r.textsTotal) chips.push('<span class="aov-s">'+r.textsTotal+' texts'+(r.textsBad?'<small> · '+r.textsBad+' failed</small>':'')+'</span>');
-          if(r.soldWithWatchers) chips.push('<span class="aov-s green">'+r.soldWithWatchers+' sold+</span>');
-          // VinPop: shown only where it has ever been switched on (null = never on).
-          if(r.vinpopLeads) chips.push('<span class="aov-s vp">'+r.vinpopLeads+' VinPop lead'+(r.vinpopLeads===1?'':'s')+'</span>');
-          var statsHtml = chips.length ? chips.join("") : '<span class="aov-s muted">no activity this week</span>';
-          if(r.vinpopLeads===0) statsHtml+='<span class="aov-s muted">0 VinPop leads</span>';
-          rows+='<div class="aov-row" data-slug="'+escapeHtml(r.slug)+'">'
-            +'<div class="aov-main">'
-              +'<div class="aov-name">'+escapeHtml(r.name)
-                +'<span class="aov-flag '+(f.quiet?"quiet":"seen")+'">· '+escapeHtml(f.text)+'</span></div>'
-              +'<div class="aov-stats">'+statsHtml+'</div>'
-            +'</div>'
-            +'<div class="aov-jump">›</div>'
-          +'</div>';
-        });
-      }
-      modal.innerHTML=
-        '<div class="mbody">'
-          +'<button class="mclose mclose-dark" onclick="closeDetail()" aria-label="Close">×</button>'
-          +'<div class="mph-title" style="margin-top:0">All rooftops — '+escapeHtml((d.agency&&d.agency.name)||"Agency")+'</div>'
-          +'<div class="mstats'+(t.vinpopLeads!=null?' four':'')+'" style="margin-bottom:8px">'
-            +'<div class="mstat"><div class="n">'+t.newWatchers+'</div><div class="l">New<br>watchers</div></div>'
-            +'<div class="mstat"><div class="n">'+t.hotShoppers+'</div><div class="l">Hot<br>shoppers</div></div>'
-            +'<div class="mstat"><div class="n" style="color:'+(t.soldWithWatchers?"var(--win)":"var(--ink)")+'">'+t.soldWithWatchers+'</div><div class="l">Sold w/<br>watchers</div></div>'
-            +(t.vinpopLeads!=null?'<div class="mstat"><div class="n vp">'+t.vinpopLeads+'</div><div class="l">VinPop<br>leads</div></div>':'')
-          +'</div>'
-          +'<p style="font-size:12.5px;color:var(--slate);margin:0 0 14px">'+roofs.length+' rooftop'+(roofs.length===1?"":"s")+' · last 7 days · tap a store to open it.</p>'
-          +'<div class="aov-list">'+rows+'</div>'
-        +'</div>';
-      modal.querySelectorAll(".aov-row[data-slug]").forEach(function(row){
-        row.addEventListener("click", function(){ jumpToRooftop(row.getAttribute("data-slug")); });
+  function loadStores(){
+    var v=document.getElementById("asView");
+    if(!_as.d) v.innerHTML='<div class="state">Loading stores…</div>';
+    return fetch(API+"/dash/all-stores",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({agencyCode:agencyCode()}) })
+      .then(function(r){ return r.json().catch(function(){ return { error:"Unexpected response ("+r.status+")" }; }); })
+      .then(function(d){ if(!d.ok) throw new Error(d.error||"no data"); _as.d=d.stores||[]; renderStores(); })
+      .catch(function(e){
+        // A failed refresh keeps the numbers already on screen.
+        if(!_as.d){
+          v.innerHTML='<div class="as-box"><div class="state">Could not load the stores: '+escapeHtml(e.message)+'<br><button class="ux-btn" id="asRetry" style="margin-top:12px">Try again</button></div></div>';
+          document.getElementById("asRetry").addEventListener("click",loadStores);
+        }
       });
-    }).catch(function(e){
-      modal.innerHTML='<div class="mbody"><button class="mclose mclose-dark" onclick="closeDetail()" aria-label="Close">×</button>'
-        +'<div class="state">Could not load: '+escapeHtml(e.message)+'</div></div>';
-    });
   }
-  var _agencyOverviewBtn=document.getElementById("agencyOverviewBtn");
-  if(_agencyOverviewBtn) _agencyOverviewBtn.addEventListener("click", openAgencyOverview);
+  function asNum(n){ return Number(n||0).toLocaleString("en-US"); }
+  function asRate(l,v){ return v ? (l/v*100).toFixed(1)+"%" : "—"; }
+  function asDay(d){
+    var y=d.getFullYear()!==new Date().getFullYear();
+    return d.toLocaleDateString("en-US", y?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
+  }
+  function asSum(list, f){ return list.reduce(function(a,x){ return a+(f(x)||0); },0); }
+  function asRow(x){
+    var w=_as.win, first=x.firstLeadAt?new Date(x.firstLeadAt):null, days=first?(Date.now()-first.getTime())/86400000:0;
+    var vp=x.vinpop, all=(vp?vp.leads.all:0)+x.vinwatch.all;
+    var open=x.lastDealerOpen?Math.floor((Date.now()-new Date(x.lastDealerOpen).getTime())/86400000):null;
+    return { slug:x.slug, name:x.name,
+      vp: vp?vp.leads[w]:-1, rate: vp&&vp.views[w]?vp.leads[w]/vp.views[w]:-1, rateText: vp?asRate(vp.leads[w],vp.views[w]):"—",
+      vw:x.vinwatch[w], sold:x.sold[w], texts:x.texts[w],
+      week:(vp?vp.leads.d7:0)+x.vinwatch.d7, none:!first,
+      pace: first && days>=AS_MIN_DAYS ? Math.round(all/days*30) : -1,
+      sub: (first?"First lead "+asDay(first):"No leads yet")+" · "+(open===null?"no dealer login on record":open===0?"dealer logged in today":"dealer login "+open+"d ago") };
+  }
+  function renderStores(){
+    var v=document.getElementById("asView"), all=_as.d||[], ag=[];
+    all.forEach(function(x){ var n=x.agencyName||"No agency"; if(ag.indexOf(n)<0) ag.push(n); });
+    if(_as.agency && ag.indexOf(_as.agency)<0) _as.agency="";
+    var list=all.filter(function(x){ return !_as.agency || (x.agencyName||"No agency")===_as.agency; });
+    var w=_as.win, k=_as.sort, rows=list.map(asRow).sort(function(a,b){
+      return ((k==="name"?a.name.localeCompare(b.name):a[k]-b[k])*_as.dir) || a.name.localeCompare(b.name); });
+    var vpL=function(p){ return asSum(list,function(x){ return x.vinpop&&x.vinpop.leads[p]; }); };
+    var vpV=function(p){ return asSum(list,function(x){ return x.vinpop&&x.vinpop.views[p]; }); };
+    var sum=function(f,p){ return asSum(list,function(x){ return x[f][p]; }); };
+    var vpOn=list.some(function(x){ return x.vinpop; });
+    var firsts=list.map(function(x){ return x.firstLeadAt; }).filter(Boolean).sort();
+    var n=list.length, stores=n+" store"+(n===1?"":"s");
+    var tile=function(l,num,cls,s){ return '<div class="as-t"><div class="l">'+l+'</div><div class="n" style="'+cls+'">'+num+'</div><div class="s">'+s+'</div></div>'; };
+    var weekCell=function(r){ return r.none?'<span class="as-dim">No leads yet</span>':r.week?'<span class="as-n">'+asNum(r.week)+'</span>':'<span class="as-quiet">Gone quiet</span>'; };
+    var h='<div class="as-head"><div><h1>All stores</h1><div class="m">'+stores+(firsts.length?' · first lead '+asDay(new Date(firsts[0])):'')+'</div></div>'
+      +(ag.length>1?'<select class="as-sel" id="asAgency" aria-label="Agency"><option value="">All agencies</option>'
+        +ag.map(function(a){ return '<option'+(a===_as.agency?' selected':'')+' value="'+escapeHtml(a)+'">'+escapeHtml(a)+'</option>'; }).join("")+'</select>':'')
+      +'</div>'
+      +'<div class="as-top"><div class="as-hero"><div class="l">Leads, all time</div><div class="n" id="asLeads">'+asNum(vpL("all")+sum("vinwatch","all"))+'</div>'
+        +'<div class="s">'+asNum(vpL("d30")+sum("vinwatch","d30"))+' of them in the last 30 days</div>'
+        +'<div class="f">VinPop and VinWatch added together. A shopper who used both counts in each.</div></div>'
+      +'<div class="as-tiles">'
+        +tile(pmark("vp")+"VinPop leads", vpOn?asNum(vpL("all")):"—","color:var(--vp)", vpOn?asNum(vpL("d30"))+' in last 30 days<br>'+asRate(vpL("all"),vpV("all"))+' of popup views':"Not on at any store")
+        +tile(pmark("vw")+"VinWatch leads", asNum(sum("vinwatch","all")),"color:var(--vw)", asNum(sum("vinwatch","d30"))+' in last 30 days<br>New unique shoppers')
+        +tile("Sold with a touch", asNum(sum("sold","all")),"", asNum(sum("sold","d30"))+' in last 30 days<br>Cars, not confirmed buyers')
+        +tile("Texts sent", asNum(sum("texts","all")),"", asNum(sum("texts","d30"))+' in last 30 days<br>VinWatch texts')
+      +'</div></div>'
+      +'<section class="as-box" aria-label="Store by store"><div class="as-bar"><h2>Store by store</h2><div class="as-seg" role="group" aria-label="Time period">'
+        +[["d7","7 days"],["d30","30 days"],["all","All time"]].map(function(p){ return '<button type="button" data-aswin="'+p[0]+'" aria-pressed="'+(w===p[0])+'" class="'+(w===p[0]?"on":"")+'">'+p[1]+'</button>'; }).join("")
+      +'</div><label class="as-sort">Sort by <select class="as-sel" id="asSort">'
+        +AS_COLS.slice().reverse().map(function(c){ return '<option value="'+c[0]+'"'+(k===c[0]?' selected':'')+'>'+c[1]+'</option>'; }).join("")+'</select></label></div>'
+      +'<div class="as-scroll"><table class="as-tbl"><thead><tr>'
+        +AS_COLS.map(function(c){ var on=k===c[0]; return '<th scope="col"'+(on?' aria-sort="'+(_as.dir<0?"descending":"ascending")+'"':'')+'><button type="button" data-assort="'+c[0]+'">'+c[1]+(on?(_as.dir<0?" ↓":" ↑"):"")+'</button></th>'; }).join("")
+      +'</tr></thead><tbody>'
+        +rows.map(function(r){ return '<tr data-asopen="'+escapeHtml(r.slug)+'"><td><button type="button" class="as-open"><b>'+escapeHtml(r.name)+' ›</b><span>'+escapeHtml(r.sub)+'</span></button></td>'
+          +'<td>'+(r.vp<0?'<span class="as-dim">Not on</span>':'<span class="as-n vp">'+asNum(r.vp)+'</span>')+'</td><td>'+r.rateText+'</td>'
+          +'<td><span class="as-n vw">'+asNum(r.vw)+'</span></td><td><span class="as-n">'+asNum(r.sold)+'</span></td><td>'+asNum(r.texts)+'</td>'
+          +'<td>'+weekCell(r)+'</td><td>'+(r.pace<0?'<span class="as-dim">'+(r.none?"—":"Too new")+'</span>':'<span class="as-n">'+asNum(r.pace)+'</span>')+'</td></tr>'; }).join("")
+      +'</tbody><tfoot><tr><th scope="row">All '+stores+'</th><td><span class="as-n">'+(vpOn?asNum(vpL(w)):"—")+'</span></td><td>'+asRate(vpL(w),vpV(w))+'</td><td><span class="as-n">'+asNum(sum("vinwatch",w))+'</span></td>'
+        +'<td><span class="as-n">'+asNum(sum("sold",w))+'</span></td><td>'+asNum(sum("texts",w))+'</td><td><span class="as-n">'+asNum(vpL("d7")+sum("vinwatch","d7"))+'</span></td><td></td></tr></tfoot></table></div>'
+      +'<div class="as-cards">'+rows.map(function(r){ return '<button type="button" class="as-card" data-asopen="'+escapeHtml(r.slug)+'"><span class="r"><b>'+escapeHtml(r.name)+' ›</b>'
+          +(r.none?'':r.week?'<span class="w"><b style="font-size:13px">'+asNum(r.week)+'</b> in 7 days</span>':'<span class="as-quiet">Gone quiet</span>')+'</span>'
+          +'<span class="d">'+escapeHtml(r.sub)+'</span>'+(r.none?'':'<span class="d">'+(r.pace<0?"Too new to rank":asNum(r.pace)+(r.pace===1?" lead":" leads")+" per 30 days")+'</span>')
+          +'<span class="g"><span><span class="as-n vp">'+(r.vp<0?"—":asNum(r.vp))+'</span><small>VinPop</small></span><span><span class="as-n vw">'+asNum(r.vw)+'</span><small>VinWatch</small></span>'
+          +'<span><span class="as-n">'+asNum(r.sold)+'</span><small>Sold</small></span><span><span class="as-n">'+r.rateText+'</span><small>Claim rate</small></span></span></button>'; }).join("")+'</div>'
+      +(rows.length?'':'<div class="state">No stores yet.</div>')+'</section>'
+      +'<p class="as-foot">Sold with a touch = a car that left the inventory feed after a shopper watched it or claimed a VinPop offer on it. Gone quiet = no leads in 7 days. '
+        +'Leads per 30 days = all leads divided by the time since the store’s first lead, so old and new stores compare fairly; it starts at '+AS_MIN_DAYS+' days. Paused and churned stores are not included.</p>';
+    v.innerHTML=h;
+    var on=function(q,ev,fn){ Array.prototype.forEach.call(v.querySelectorAll(q),function(el){ el.addEventListener(ev,function(){ fn(el); }); }); };
+    var again=function(q){ renderStores(); var el=v.querySelector(q); if(el) el.focus({preventScroll:true}); };
+    on("#asAgency","change",function(el){ _as.agency=el.value; again("#asAgency"); });
+    on("#asSort","change",function(el){ _as.sort=el.value; _as.dir=el.value==="name"?1:-1; again("#asSort"); });
+    on("[data-aswin]","click",function(el){ _as.win=el.getAttribute("data-aswin"); again('[data-aswin="'+_as.win+'"]'); });
+    on("[data-assort]","click",function(el){ var c=el.getAttribute("data-assort"); _as.dir=_as.sort===c?-_as.dir:(c==="name"?1:-1); _as.sort=c; again('[data-assort="'+c+'"]'); });
+    on("[data-asopen]","click",function(el){ jumpToRooftop(el.getAttribute("data-asopen")); });
+  }
 
   document.getElementById("tabs").addEventListener("click", function(e){
     var b=e.target.closest(".tab"); if(!b) return;
@@ -4605,17 +4678,33 @@
   // (#vinwatch). The hash is the deep link, so the weekly digest can link
   // straight to a section. Everything here fails soft: if /overview is not
   // deployed yet the new tiles show "—" and the rest of the page works.
-  var VIEWS=["overview","vinpop","vinwatch"];
-  function viewFromHash(){ var h=(location.hash||"").replace("#","").toLowerCase(); return VIEWS.indexOf(h)>-1?h:"overview"; }
+  var VIEWS=["stores","overview","vinpop","vinwatch"];
+  function viewFromHash(){ var h=(location.hash||"").replace("#","").toLowerCase(); return VIEWS.indexOf(h)<0 || (h==="stores" && !document.body.classList.contains("lp-admin")) ? "overview" : h; }
   function showView(v){
     VIEWS.forEach(function(k){ var el=document.getElementById("view-"+k); if(el) el.style.display = k===v ? "" : "none"; });
     document.querySelectorAll("#vnav a").forEach(function(a){
       var on=a.getAttribute("data-v")===v; a.classList.toggle("on",on);
       if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
     });
+    window.__lpShown=location.href;
+    document.body.classList.toggle("on-stores", v==="stores");
+    var sw=document.getElementById("dealerSwitch");
+    if(sw && sw.options.length) sw.value = v==="stores" ? "__all" : SLUG;
     if(v==="vinpop") renderVpView();
   }
-  window.addEventListener("hashchange", function(){ showView(viewFromHash()); window.scrollTo(0,0); });
+  // Browsers fire only popstate (no hashchange) for Back/Forward between a
+  // store and All stores, so both events run this; the second is a no-op.
+  function followUrl(){
+    if(!window.__lpStarted || location.href===window.__lpShown) return;
+    var u=new URLSearchParams(location.search).get("dealer"), moved=false;
+    if(u && u!==SLUG && (window.__lpSlugs||[]).indexOf(u)>-1){ SLUG=u; moved=true; }
+    if(viewFromHash()==="stores"){ showView("stores"); loadStores(); }
+    else if(moved || state.needsLoad) refresh();
+    else showView(viewFromHash());
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange", followUrl);
+  window.addEventListener("popstate", followUrl);
   // Phone "More" sheet (header tools + Sign out). Any tap outside closes it;
   // tapping a tool runs it and closes the sheet.
   var _navMore=document.getElementById("navMore");
@@ -4746,6 +4835,10 @@
     state.showAll=false; state.ov=null; state.sum=null;
     var _vh=document.getElementById("vpView"); if(_vh){ _vh.removeAttribute("data-loaded"); _vh.innerHTML=""; }
     showView(viewFromHash());
+    // All stores: one call for the whole page. The current store's own data
+    // waits until a store is opened.
+    state.needsLoad=onStores();
+    if(state.needsLoad){ loadStores(); return; }
     loadOverview();   // independent: its own failure never blocks the board
     Promise.all([loadSummary(), loadBoard()]).catch(function(e){
       document.getElementById("boardWrap").innerHTML='<div class="board"><div class="state">Could not load data: '+e.message+'</div></div>';
